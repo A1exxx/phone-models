@@ -41,9 +41,6 @@ footer{background:var(--field);padding-block:28px}footer p{margin-bottom:0}
 thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}td{display:flow-root;border:0;padding:3px 0 3px 7.2em}td::before{content:attr(data-l);float:left;width:6.8em;margin-left:-7.2em;color:var(--soft)}
 tr.up{border-bottom:0;padding-bottom:0}tr.in{padding-top:4px}.in td{max-width:none}tr:not(.in) td:first-child{font-size:17px}td:first-child{padding-left:0}td:first-child::before{content:none}}
 </style></head><body>
-<header><div><h1>Чем занять много телефонов: шесть способов</h1>
-<p>Мозговой штурм, 25 декабря 2026. Есть парк телефонов с SIM, на части уже раздаются прокси. Новых не покупаем. Смотрим, что с ними делают другие, почём и как это устроено. Отсев по рискам будет потом.</p>
-<div class="key"><span class="dot" style="--c:var(--ok)">обычный бизнес</span><span class="dot" style="--c:var(--mid)">зависит от того, как делать</span><span class="dot" style="--c:var(--bad)">против правил площадок</span></div></div></header>
 <nav><div class="tabs" role="tablist" aria-label="Направления" id="tabs"></div></nav>
 <main id="main" role="tabpanel" tabindex="-1"></main>
 <footer><div><h3 style="margin-top:0">Насколько верить цифрам</h3><p>Цены взяты с сайтов компаний и из обзоров 24-25 декабря 2026. Доходы людей известны только с их слов. Где посчитал Клод, так и написано.</p></div></footer>
@@ -103,10 +100,10 @@ k:[['Панель','Perfect Panel, $50 в месяц'],['Телефоны','со
 g:['Заказы идут сами'],w:['Цена такая низкая, что парк не окупается','В США за продажу штраф до $51 744 за нарушение, в Китае сажали'],
 v:'Самый старый способ и самый бедный. Не наш',r:a('https://e.vnexpress.net/news/news/how-phone-farms-generate-massive-numbers-of-social-media-interactions-4676480.html','VnExpress')+', '+a('https://www.houstonpress.com/sponsored/best-smm-panel/','цены панелей, рекламный обзор')+', '+a('https://smm.supply/perfectpanel','расходы панели')},
 ];
-const cmp=()=>`<h2>Общее: шесть способов рядом</h2>${tb(['Способ','Что это','Сколько платят','Размер рынка','Вместе с прокси?','Мнение Клода'],D.map((d,i)=>[`<button class="go dot" style="--c:${d.c}" data-t="${i+1}">${d.n}</button>`,d.o+'.',d.p,d.zs,d.px,d.v+'.']))}
+const cmp=()=>`${tb(['Способ','Что это','Сколько платят','Размер рынка','Вместе с прокси?','Мнение Клода'],D.map((d,i)=>[`<button class="go" data-t="${i+1}">${d.n}</button>`,d.o+'.',d.p,d.zs,d.px,d.v+'.']))}
 <h3>Как делить парк с прокси</h3><ul class="steps"><li><b>Телефоны, где прокси продан.</b> Только то, что не трогает адрес и не греет: короткие проверки рекламы.</li><li><b>Свободные телефоны.</b> Аренда целиком, публикации, пробы.</li></ul>
 <h3>Что Клод обсудил бы первым</h3><ol class="steps"><li><b>Аренда телефонов.</b> Почти вся техника уже есть.</li><li><b>Массовые ролики.</b> Самый большой рынок, но наш пульт управления телефонами надо доделать.</li><li><b>Проверка рекламы.</b> Уживается с прокси на тех же телефонах.</li></ol>`;
-const one=d=>`<h2 class="dot" style="--c:${d.c}">${d.h}</h2><p class="lead">${d.o}.</p>
+const one=d=>`<h2>${d.h}</h2><p class="lead">${d.o}.</p>
 <h3>Что это простыми словами</h3>${d.e.map(x=>`<p>${x}</p>`).join('')}
 <h3>Кому это нужно и зачем</h3><ul class="steps">${d.f.map(([k,v])=>`<li><b>${k}:</b> ${v}</li>`).join('')}</ul>
 <h3>Размер рынка</h3><p>${d.z}</p>
@@ -122,7 +119,7 @@ tabs.innerHTML=T.map((t,i)=>`<button role="tab" id="t${i}" aria-controls="main" 
 const show=(i,mv)=>{tabs.querySelectorAll('button').forEach((b,k)=>{b.setAttribute('aria-selected',k==i);b.tabIndex=k==i?0:-1});
 main.innerHTML=`<div>${i==0?cmp():one(D[i-1])}</div>`;main.setAttribute('aria-labelledby','t'+i);
 const b=tabs.children[i];tabs.scrollLeft=b.offsetLeft-tabs.offsetLeft-20;
-if(mv){try{history.replaceState(null,'','#'+i)}catch(e){}const y=document.querySelector('header').offsetHeight;if(scrollY>y)scrollTo(0,y)}};
+if(mv){try{history.replaceState(null,'','#'+i)}catch(e){}scrollTo(0,0)}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-t]');b&&show(+b.dataset.t,1)});
 tabs.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const i=(+document.activeElement.dataset.t+d+T.length)%T.length;show(i,1);tabs.children[i].focus()};
 const s=+location.hash.slice(1);show(s>0&&s<T.length?s:0);
